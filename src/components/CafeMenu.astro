@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import cafeGirl from '../assets/images/IMG_2685.PNG';
-import mainImage from '../assets/images/cafe-main-visual.png';
-import sweetsImage from '../assets/images/cafe-sweets-visual.png';
+import mainImage from '../assets/images/cafe-locomoco-natural.png';
+import sweetsImage from '../assets/sasikae/160282.jpg';
 import MenuVisual from './MenuVisual.astro';
 import MenuBoard from './MenuBoard.astro';
 import { cafeMenu } from '../data/shop';
@@ -33,8 +33,8 @@ import { cafeMenu } from '../data/shop';
 			</figure>
 		</div>
 		<div class="cafe-visuals">
-			<MenuVisual image={mainImage} alt="ミートソースパスタ、ロコモコ、ビッグサンドのイメージ" caption="自家製ミートソースから広がる、お食事。" />
-			<MenuVisual image={sweetsImage} alt="りんごとレーズンのFuhsケーキ、チーズケーキ、プリンと紅茶のイメージ" caption="手づくりスイーツと、ひと息を。" />
+			<MenuVisual image={mainImage} alt="ハンバーグと目玉焼きを添えたロコモコ" caption="自家製ミートソースから広がる、お食事。" />
+			<MenuVisual image={sweetsImage} alt="赤いマグカップと、Fuhsケーキ・チーズケーキ・プリンを並べた写真" caption="手づくりスイーツと、ひと息を。" />
 		</div>
 		<div class="menu-heading" data-reveal><h3>カフェのメニュー</h3><p>お持ち帰りでお楽しみください</p></div>
 		<MenuBoard groups={cafeMenu} />

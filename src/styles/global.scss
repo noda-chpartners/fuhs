@@ -679,31 +679,31 @@ h2 {
 .hair-content {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	align-items: start;
+	align-items: stretch;
 	gap: 1.5rem;
 	margin-bottom: 2rem;
 }
 
 .hair-figure {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
 	margin: 0;
-	border-radius: 1.25rem;
+	border-radius: 1.1rem;
 	overflow: hidden;
 	background: var(--cream);
-	box-shadow: 0 18px 40px rgba(44, 34, 28, 0.08);
+	border: 1px solid var(--line);
 }
 
+.hair-content .menu-visual img,
 .hair-figure img {
+	display: block;
 	width: 100%;
 	height: auto;
-	max-height: 260px;
-	object-fit: contain;
-}
-
-.hair-figure figcaption {
-	padding: 0.75rem 1rem;
-	color: var(--ink-soft);
-	font-size: 0.85rem;
-	text-align: center;
+	max-height: none;
+	aspect-ratio: 1;
+	object-fit: cover;
+	object-position: center 65%;
 }
 
 .cafe-intro {
@@ -725,18 +725,22 @@ h2 {
 .cafe-visuals {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
+	align-items: stretch;
 	gap: 1.5rem;
 }
 
 .menu-visual {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
 	width: 100%;
+	margin: 0;
 	border-radius: 1.1rem;
 	overflow: hidden;
 	background: var(--cream);
 	border: 1px solid var(--line);
 }
 
-.menu-visual img,
 .refa-figure img {
 	width: 100%;
 	height: auto;
@@ -745,10 +749,17 @@ h2 {
 }
 
 .menu-visual img {
-	max-height: 260px;
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: none;
+	aspect-ratio: 4 / 3;
+	object-fit: cover;
+	object-position: center;
 }
 
 .menu-visual figcaption,
+.hair-figure figcaption,
 .refa-figure figcaption {
 	padding: 0.8rem 1.1rem;
 	color: var(--ink-soft);
