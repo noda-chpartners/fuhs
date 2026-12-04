@@ -1,15 +1,33 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import wordmark from '../assets/images/logo-wordmark.png';
-import hero from '../assets/images/IMG_2697.jpg';
+import heroDesktop from '../assets/images/hero-storefront-desktop.png';
+import heroTablet from '../assets/images/hero-storefront-tablet.png';
+import heroMobile from '../assets/images/sp-hero.png';
 import Icon from './Icon.astro';
 import { shop } from '../data/shop';
 
-const heroBackground = await getImage({ src: hero, format: 'webp', quality: 85 });
+const [desktopBackground, tabletBackground, mobileBackground] = await Promise.all([
+	getImage({ src: heroDesktop, format: 'webp', quality: 85 }),
+	getImage({ src: heroTablet, format: 'webp', quality: 85 }),
+	getImage({ src: heroMobile, format: 'webp', quality: 85 }),
+]);
 ---
 
 <section class="hero" id="top" aria-label="Fuhs 美容ルームとテイクアウトカフェ">
-	<div class="hero-background" style={{ backgroundImage: `url("${heroBackground.src}")` }} aria-hidden="true"></div>
+	<picture class="hero-background" aria-hidden="true">
+		<source media="(max-width: 720px)" srcset={mobileBackground.src} type="image/webp" />
+		<source media="(max-width: 1199px)" srcset={tabletBackground.src} type="image/webp" />
+		<img
+			src={desktopBackground.src}
+			width={heroDesktop.width}
+			height={heroDesktop.height}
+			alt=""
+			loading="eager"
+			fetchpriority="high"
+			decoding="async"
+		/>
+	</picture>
 	<div class="container hero-grid">
 		<div class="hero-copy">
 			<h1 class="hero-logo-wrap" data-hero>
